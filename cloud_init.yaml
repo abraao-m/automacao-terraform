@@ -1,0 +1,16 @@
+#cloud-config
+users:
+  - name: ifpb
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "lab123"
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBUmJ6Y+5yTWHVhx7OZBKATPQmUVk+/llqoU4bVEZg42 abraao@pop-os
+
+ssh_pwauth: true
+
+packages:
+  - curl
+  - net-tools
+  - tcpdump
