@@ -38,17 +38,7 @@
 
     - name: Subir container servidor
       command: >
-        docker run -d
-        --name iperf-server
-        -p 5201:5201/tcp
-        -p 5201:5201/udp
-        networkstatic/iperf3
-        -s
-
-    - name: Aguardar porta 5201 abrir
-      wait_for:
-        port: 5201
-        timeout: 15
+        python3 /loadGen/stair_step_s.py 2 2 5
 
 - name: Iniciar cliente iperf
   hosts: vm2
@@ -58,18 +48,4 @@
   tasks:
     - name: Executar teste de rede
       command: >
-        docker run --rm
-        networkstatic/iperf3
-        -c {{ hostvars['vm1']['ansible_host'] }}
-      register: resultado
-
-    - name: Mostrar resultado do iperf3
-      debug:
-        var: resultado.stdout_lines
-
-    - name: Salvar relatorio na minha maquina
-      copy:
-        content: "{{ resultado.stdout }}\n"
-        dest: "./resultado.txt"
-      delegate_to: localhost
-      become: no
+        python3 /loadGen/stair_step_c.py -s 2 2 5 {{ hostvars['vm1']['ansible_host'] }}

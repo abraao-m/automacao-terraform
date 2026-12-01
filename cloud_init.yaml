@@ -6,7 +6,7 @@ users:
     lock_passwd: false
     plain_text_passwd: "lab123"
     ssh_authorized_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBUmJ6Y+5yTWHVhx7OZBKATPQmUVk+/llqoU4bVEZg42 abraao@pop-os
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOTYI9qYY+CE3h19qABc7hqvSkxL+SOx74/tZjhhb8oN terraform-vm
 
 ssh_pwauth: true
 
