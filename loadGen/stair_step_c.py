@@ -46,7 +46,7 @@ def start_process(args, FNULL):
     port += num_client
 
     eff_command = [
-        'docker', 'exec', CONTAINER_NAME, 'iperf3', '-c', args.host '-p', str(port)
+        'docker', 'exec', CONTAINER_NAME, 'iperf3', '-c', args.host, '-p', str(port)
     ]
     #eff_command = command
 
@@ -171,7 +171,7 @@ def main():
             # setup logger
             logging.basicConfig(filename='stair_step.log',level=logging.INFO)
 
-    subprocess.run(['docker', 'rm', '-f', CONTAINER_NAME], stderr=subprocess.devnull)
+    subprocess.run(['docker', 'rm', '-f', CONTAINER_NAME], stderr=subprocess.DEVNULL)
     subprocess.run(['docker', 'run', '-d',  '--name', CONTAINER_NAME, '--network', 'host', '--entrypoint', 'sleep', 'networkstatic/iperf3', 'infinity'])
     # main loop
     run(args)

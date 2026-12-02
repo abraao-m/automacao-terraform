@@ -170,7 +170,7 @@ def main():
             # setup logger
             logging.basicConfig(filename='stair_step.log',level=logging.INFO)
 
-    subprocess.run(['docker', 'rm', '-f', CONTAINER_NAME], stderr=subprocess.devnull)
+    subprocess.run(['docker', 'rm', '-f', CONTAINER_NAME], stderr=subprocess.DEVNULL)
     subprocess.run(['docker', 'run', '-d',  '--name', CONTAINER_NAME, '--network', 'host', '--entrypoint', 'sleep', 'networkstatic/iperf3', 'infinity'])
     # main loop
     run(args)
