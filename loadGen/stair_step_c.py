@@ -43,7 +43,7 @@ def start_process(args, FNULL):
     global command
     global num_client
     global port
-    port += num_client
+    port = 5201 + num_client
 
     eff_command = [
         'docker', 'exec', CONTAINER_NAME, 'iperf3', '-c', args.host, '-p', str(port)

@@ -78,4 +78,4 @@
 
     - name: Executar teste de rede
       command: >
-        python3 /tmp/loadGen/stair_step_c.py -s 2,2 -H {{ hostvars['vm1']['ansible_host'] }} 1
+        python3 /tmp/loadGen/stair_step_c.py -s 1,2 -H {{ hostvars['vm1']['ansible_host'] }} 1
