@@ -64,12 +64,21 @@
 
     
 
+
+
 - name: Iniciar cliente iperf
   hosts: vm2
   become: yes
   gather_facts: no
 
   tasks:
+    - name: Copiar scripts para acompanhar as instâncias do client
+      copy:
+        src: ver_instancias.sh
+        dest: /home/ifpb/ver_instancias.sh
+        owner: ifpb
+        mode: '0755'
+
     - name: Copiar script stair_step_c.py para a VM
       copy:
         src: loadGen/stair_step_c.py
